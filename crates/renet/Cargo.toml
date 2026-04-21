@@ -1,0 +1,43 @@
+[package]
+name = "renet"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "A skynet-inspired lightweight game server framework in pure Rust"
+
+[dependencies]
+renet-core    = { workspace = true }
+renet-timer   = { workspace = true }
+renet-socket  = { workspace = true }
+renet-cluster = { workspace = true }
+tokio         = { workspace = true }
+bytes         = { workspace = true }
+tracing       = { workspace = true }
+tracing-subscriber = { workspace = true }
+anyhow        = { workspace = true }
+async-trait   = { workspace = true }
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["async_tokio"] }
+tokio = { workspace = true }
+
+[[bench]]
+name = "throughput"
+harness = false
+
+[[bench]]
+name = "rpc_latency"
+harness = false
+
+[[example]]
+name = "ping_pong"
+path = "examples/ping_pong.rs"
+
+[[example]]
+name = "echo_server"
+path = "examples/echo_server.rs"
+
+[[example]]
+name = "timer_demo"
+path = "examples/timer_demo.rs"

@@ -1,0 +1,16 @@
+[package]
+name = "renet-timer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Timer wheel implementation for renet"
+
+[dependencies]
+tokio       = { workspace = true }
+bytes       = { workspace = true }
+parking_lot = { workspace = true }
+tracing     = { workspace = true }
+thiserror   = { workspace = true }
+anyhow      = { workspace = true }
+renet-core  = { workspace = true }

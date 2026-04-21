@@ -1,0 +1,22 @@
+[package]
+name = "renet-cluster"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Multi-node cluster communication for renet"
+
+[dependencies]
+tokio         = { workspace = true }
+tokio-util    = { workspace = true }
+bytes         = { workspace = true }
+serde         = { workspace = true }
+bincode       = { workspace = true }
+futures       = { workspace = true }
+dashmap       = { workspace = true }
+parking_lot   = { workspace = true }
+tracing       = { workspace = true }
+thiserror     = { workspace = true }
+anyhow        = { workspace = true }
+async-trait   = { workspace = true }
+renet-core    = { workspace = true }
