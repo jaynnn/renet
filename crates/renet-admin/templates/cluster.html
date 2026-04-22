@@ -1,0 +1,281 @@
+﻿{% extends "base.html" %}
+
+{% block title %}集群监控 · renet 管理台{% endblock %}
+
+{% block nav %}
+<nav class="bg-white border-b border-gray-200 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <span class="font-bold text-gray-800 text-lg">renet 管理台</span>
+      <a href="/cluster" class="text-sm font-medium text-brand-600 border-b-2 border-brand-600 pb-0.5">集群监控</a>
+      {% if is_admin %}
+      <a href="/users" class="text-sm font-medium text-gray-600 hover:text-brand-600">用户管理</a>
+      <a href="/applications" class="text-sm font-medium text-gray-600 hover:text-brand-600">注册审批</a>
+      {% endif %}
+    </div>
+    <div class="flex items-center gap-4 text-sm text-gray-600">
+      <span>{{ username }}{% if is_admin %} <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded text-xs ml-1">管理员</span>{% endif %}</span>
+      <form method="post" action="/logout">
+        <button class="text-gray-500 hover:text-red-500 transition">退出</button>
+      </form>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <div>
+    <h2 class="text-xl font-bold text-gray-800">集群节点状态</h2>
+    <p class="text-sm text-gray-500 mt-0.5">
+      Redis key: <code class="bg-gray-100 px-1.5 rounded">{{ snapshot.redis_key }}</code>
+      · 抓取时间: {{ snapshot.fetched_at.format("%Y-%m-%d %H:%M:%S UTC") }}
+    </p>
+  </div>
+  <div class="flex items-center gap-2">
+    {% if is_admin %}
+    <!-- 全局指标采集总控（直接调用各节点 HTTP，AJAX 方式） -->
+    <button onclick="globalToggle(true)"
+      class="text-xs bg-green-50 hover:bg-green-100 text-green-700 px-2 py-1 rounded transition">全开</button>
+    <button onclick="globalToggle(false)"
+      class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 px-2 py-1 rounded transition">全关</button>
+    <a href="/cluster/node/new/edit"
+       class="text-sm bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded-lg transition">
+      + 添加节点
+    </a>
+    {% endif %}
+    <a href="/cluster" class="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1.5 rounded-lg transition">刷新</a>
+  </div>
+</div>
+
+{% if snapshot.nodes.is_empty() %}
+<div class="text-center py-20 text-gray-400">
+  <p class="text-4xl mb-3">🔌</p>
+  <p class="text-sm">Redis 中暂无节点数据</p>
+  {% if is_admin %}
+  <p class="text-xs mt-2">点击右上角"+ 添加节点"开始添加</p>
+  {% endif %}
+</div>
+{% else %}
+<div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+  {% for node in snapshot.nodes %}
+  <div id="card-{{ node.name }}" class="bg-white rounded-xl border {% if node.alive %}border-green-200{% else %}border-red-200{% endif %} shadow-sm p-5">
+
+    <!-- 节点头部 -->
+    <div class="flex items-start justify-between mb-3">
+      <div>
+        <h3 class="font-semibold text-gray-900 text-base">{{ node.name }}</h3>
+        <p class="text-xs text-gray-500 mt-0.5">{{ node.addr }}</p>
+      </div>
+      <div class="flex flex-col items-end gap-1">
+        {% if node.alive %}
+        <span class="inline-flex items-center gap-1 text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full font-medium">
+          <span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span> 在线
+        </span>
+        {% if node.ttl_secs > 0 %}
+        <span class="text-xs text-gray-400">TTL {{ node.ttl_secs }}s</span>
+        {% endif %}
+        {% else %}
+        <span class="inline-flex items-center gap-1 text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full font-medium">
+          <span class="w-1.5 h-1.5 bg-red-500 rounded-full"></span> 离线
+        </span>
+        {% endif %}
+        {% if node.metrics_port.is_some() %}
+        <!-- 实时指标开关（AJAX 直接调用节点 HTTP） -->
+        <span id="metrics-badge-{{ node.name }}" class="text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">指标未知</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- 实时指标区域（需 metrics_http_port） -->
+    {% if node.metrics_port.is_some() %}
+    <div class="mb-3">
+      <div class="flex items-center gap-2 mb-1.5 flex-wrap">
+        <button id="live-btn-{{ node.name }}"
+          onclick="fetchLiveMetrics('{{ node.name }}')"
+          class="text-xs bg-purple-50 hover:bg-purple-100 text-purple-700 px-3 py-1 rounded transition font-medium">
+          ⚡ 实时获取
+        </button>
+        {% if is_admin %}
+        <button id="enable-btn-{{ node.name }}"
+          onclick="toggleNodeMetrics('{{ node.name }}', true)"
+          class="text-xs bg-green-50 hover:bg-green-100 text-green-700 px-3 py-1 rounded transition">
+          开启指标
+        </button>
+        <button id="disable-btn-{{ node.name }}"
+          onclick="toggleNodeMetrics('{{ node.name }}', false)"
+          class="text-xs bg-gray-100 hover:bg-gray-200 text-gray-600 px-3 py-1 rounded transition">
+          关闭指标
+        </button>
+        {% endif %}
+      </div>
+      <div id="live-{{ node.name }}" class="hidden"></div>
+    </div>
+    {% else %}
+    <p class="text-xs text-gray-400 mb-3">未配置 metrics_http_port，无法实时获取</p>
+    {% endif %}
+
+    <!-- 管理员操作 -->
+    {% if is_admin %}
+    <div class="flex flex-wrap gap-2 mt-3 pt-3 border-t border-gray-100">
+      <a href="/cluster/node/{{ node.name }}/edit"
+         class="text-xs bg-blue-50 hover:bg-blue-100 text-blue-700 px-3 py-1 rounded transition">编辑地址</a>
+      <form method="post" action="/cluster/node/{{ node.name }}/remove"
+            onsubmit="return confirm('确定要从 Redis 中删除节点 {{ node.name }} 吗？')">
+        <button class="text-xs bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1 rounded transition">移除</button>
+      </form>
+    </div>
+    {% endif %}
+
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+function escapeHtml(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function buildActorTable(actors, enabled, fetchedAt) {
+  const enabledBadge = enabled
+    ? '<span class="inline-flex items-center gap-1 text-xs bg-green-100 text-green-700 px-1.5 py-0.5 rounded"><span class="w-1.5 h-1.5 bg-green-500 rounded-full inline-block"></span>采集中</span>'
+    : '<span class="text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded">已关闭</span>';
+
+  let tableHtml = '';
+  if (actors && actors.length > 0) {
+    const rows = actors.map(a => {
+      const name = escapeHtml(a.name ?? ('#' + a.handle));
+      const lc = a.load_pct >= 90 ? 'text-red-600' : a.load_pct >= 60 ? 'text-yellow-600' : 'text-gray-600';
+      const bc = a.load_pct >= 90 ? 'bg-red-500'  : a.load_pct >= 60 ? 'bg-yellow-400'  : 'bg-green-400';
+      const sc = a.status === 'overloaded' ? 'bg-red-100 text-red-700'
+               : a.status === 'busy'       ? 'bg-yellow-100 text-yellow-700'
+               :                             'bg-green-100 text-green-700';
+      const ec = a.errors > 0 ? 'text-red-600' : 'text-gray-400';
+      return `<tr class="hover:bg-purple-50">
+        <td class="py-1 pr-2 text-gray-700 font-mono">${name}</td>
+        <td class="py-1 pr-2 text-right">
+          <div class="flex items-center justify-end gap-1">
+            <span class="font-mono ${lc}">${a.queue_pending}/${a.queue_capacity}</span>
+            <div class="w-10 bg-gray-200 rounded-full h-1.5">
+              <div class="h-1.5 rounded-full ${bc}" style="width:${Math.min(a.load_pct,100)}%"></div>
+            </div>
+          </div>
+        </td>
+        <td class="py-1 pr-2 text-right font-mono text-gray-600">${a.processed}</td>
+        <td class="py-1 pr-2 text-right font-mono ${ec}">${a.errors}</td>
+        <td class="py-1"><span class="px-1.5 py-0.5 rounded text-xs ${sc}">${escapeHtml(a.status)}</span></td>
+      </tr>`;
+    }).join('');
+    tableHtml = `<div class="overflow-x-auto mt-1.5">
+      <table class="w-full text-xs text-left">
+        <thead>
+          <tr class="text-gray-400 border-b border-purple-100">
+            <th class="pb-1 pr-2 font-normal">名称</th>
+            <th class="pb-1 pr-2 font-normal text-right">队列</th>
+            <th class="pb-1 pr-2 font-normal text-right">处理</th>
+            <th class="pb-1 pr-2 font-normal text-right">错误</th>
+            <th class="pb-1 font-normal">状态</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-purple-50">${rows}</tbody>
+      </table>
+    </div>`;
+  } else {
+    tableHtml = '<p class="text-xs text-gray-400 mt-1">暂无 Actor（指标采集未开启或节点空闲）</p>';
+  }
+
+  return `<div class="border border-purple-100 rounded-lg p-2.5 bg-purple-50/30">
+    <div class="flex items-center justify-between mb-1">
+      <span class="text-xs text-purple-600 font-medium">⚡ 实时数据</span>
+      <div class="flex items-center gap-2">
+        ${enabledBadge}
+        <span class="text-xs text-gray-400">${escapeHtml(fetchedAt)}</span>
+      </div>
+    </div>
+    ${tableHtml}
+  </div>`;
+}
+
+function updateMetricsBadge(name, enabled) {
+  const badge = document.getElementById('metrics-badge-' + name);
+  if (!badge) return;
+  if (enabled) {
+    badge.className = 'text-xs bg-indigo-50 text-indigo-600 px-1.5 py-0.5 rounded';
+    badge.textContent = '指标采集中';
+  } else {
+    badge.className = 'text-xs bg-gray-100 text-gray-500 px-1.5 py-0.5 rounded';
+    badge.textContent = '指标已关闭';
+  }
+}
+
+async function fetchLiveMetrics(name) {
+  const btn = document.getElementById('live-btn-' + name);
+  const box = document.getElementById('live-' + name);
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '获取中…';
+
+  try {
+    const resp = await fetch('/cluster/node/' + encodeURIComponent(name) + '/live-metrics');
+    const data = await resp.json();
+    if (!resp.ok) {
+      box.innerHTML = `<p class="text-xs text-red-500 py-1">${escapeHtml(data.error ?? '获取失败')}</p>`;
+    } else {
+      const now = new Date().toLocaleTimeString();
+      box.innerHTML = buildActorTable(data.actors, data.enabled, now);
+      updateMetricsBadge(name, data.enabled);
+    }
+  } catch (e) {
+    box.innerHTML = `<p class="text-xs text-red-500 py-1">请求失败: ${escapeHtml(e.message)}</p>`;
+  }
+
+  box.classList.remove('hidden');
+  btn.disabled = false;
+  btn.textContent = orig;
+}
+
+async function toggleNodeMetrics(name, enable) {
+  const action = enable ? 'enable' : 'disable';
+  const btnId = (enable ? 'enable' : 'disable') + '-btn-' + name;
+  const btn = document.getElementById(btnId);
+  if (btn) { btn.disabled = true; btn.textContent = '操作中…'; }
+
+  try {
+    const resp = await fetch(
+      '/cluster/node/' + encodeURIComponent(name) + '/live-metrics/' + action,
+      { method: 'POST' }
+    );
+    const data = await resp.json();
+    if (resp.ok && data.ok) {
+      updateMetricsBadge(name, enable);
+      // 刷新一次实时数据以确认生效
+      await fetchLiveMetrics(name);
+    } else {
+      alert('操作失败: ' + (data.error ?? '未知错误'));
+    }
+  } catch (e) {
+    alert('请求失败: ' + e.message);
+  }
+
+  if (btn) {
+    btn.disabled = false;
+    btn.textContent = enable ? '开启指标' : '关闭指标';
+  }
+}
+
+async function globalToggle(enable) {
+  const nodes = document.querySelectorAll('[id^="live-btn-"]');
+  const names = Array.from(nodes).map(el => el.id.replace('live-btn-', ''));
+  for (const name of names) {
+    await toggleNodeMetrics(name, enable);
+  }
+}
+</script>
+{% endblock %}

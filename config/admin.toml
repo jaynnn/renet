@@ -1,0 +1,13 @@
+# renet-admin 管理控制台配置
+# 用法：renet-admin admin.toml
+
+## HTTP 监听地址
+bind    = "0.0.0.0:8080"
+
+## 嵌入式数据库存储路径（用户、权限、申请记录）
+db_path = "admin_db"
+
+## Redis 连接（与集群节点发现共用）
+[redis]
+url = "redis://127.0.0.1:6379/0"
+key = "renet:cluster:nodes"   # 与 cluster.redis.key 保持一致

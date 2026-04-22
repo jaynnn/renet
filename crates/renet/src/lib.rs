@@ -45,8 +45,8 @@
 
 // Re-export 核心类型
 pub use renet_core::{
-    Context, CoreError, CoreResult, Message, MessageType, Registry, Scheduler, Service,
-    ServiceHandle, SystemPayload,
+    Context, CoreError, CoreResult, Message, MessageType, NodeMetrics, Registry, Scheduler,
+    Service, ServiceHandle, ServiceSnapshot, SystemPayload,
 };
 
 // Re-export 定时器
@@ -61,16 +61,21 @@ pub use renet_socket::{
 // Re-export cluster
 pub use renet_cluster::{
     ClusterConfig, ClusterMessage, ClusterNode, ClusterService,
+    NodeDiscovery, StaticDiscovery,
 };
+#[cfg(feature = "redis-discovery")]
+pub use renet_cluster::{RedisDiscovery, RedisDiscoveryConfig};
 
 pub mod prelude {
     pub use renet_core::{
-        Context, CoreError, CoreResult, Message, MessageType, Registry, Scheduler, Service,
-        ServiceHandle,
+        Context, CoreError, CoreResult, Message, MessageType, NodeMetrics, Registry, Scheduler,
+        Service, ServiceHandle,
     };
     pub use renet_timer::TimerWheel;
     pub use renet_socket::gate::{GateConfig, GateService};
-    pub use renet_cluster::{ClusterConfig, ClusterNode, ClusterService};
+    pub use renet_cluster::{ClusterConfig, ClusterNode, ClusterService, NodeDiscovery, StaticDiscovery};
+    #[cfg(feature = "redis-discovery")]
+    pub use renet_cluster::{RedisDiscovery, RedisDiscoveryConfig};
     pub use crate::Engine;
 }
 
@@ -80,14 +85,35 @@ pub mod prelude {
 pub struct Engine {
     registry: std::sync::Arc<Registry>,
     scheduler: Scheduler,
+    metrics: Option<std::sync::Arc<NodeMetrics>>,
 }
 
 impl Engine {
-    /// 创建新的引擎实例
+    /// 创建新的引擎实例（不启用指标采集）
     pub fn new() -> Self {
         let registry = Registry::new();
         let scheduler = Scheduler::new(std::sync::Arc::clone(&registry));
-        Self { registry, scheduler }
+        Self { registry, scheduler, metrics: None }
+    }
+
+    /// 创建启用指标采集的引擎实例。
+    ///
+    /// `enabled` 为初始采集开关；可在运行时通过 [`NodeMetrics::set_enabled`] 切换。
+    pub fn new_with_metrics(enabled: bool) -> Self {
+        let metrics = NodeMetrics::new(enabled);
+        let registry = Registry::new_with_metrics(std::sync::Arc::clone(&metrics));
+        let scheduler = Scheduler::new(std::sync::Arc::clone(&registry));
+        Self { registry, scheduler, metrics: Some(metrics) }
+    }
+
+    /// 获取服务注册表（用于指标快照等）
+    pub fn registry(&self) -> &std::sync::Arc<Registry> {
+        &self.registry
+    }
+
+    /// 获取指标容器引用（若引擎以 `new_with_metrics` 创建则为 `Some`）
+    pub fn metrics(&self) -> Option<&std::sync::Arc<NodeMetrics>> {
+        self.metrics.as_ref()
     }
 
     /// 注册并启动一个服务，返回其 handle
@@ -117,11 +143,6 @@ impl Engine {
     /// 停止指定服务
     pub fn stop(&self, handle: ServiceHandle) -> CoreResult<()> {
         self.scheduler.stop_service(handle)
-    }
-
-    /// 获取注册表引用
-    pub fn registry(&self) -> &std::sync::Arc<Registry> {
-        &self.registry
     }
 
     /// 获取调度器引用

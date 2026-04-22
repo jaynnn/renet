@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use tokio::sync::mpsc;
-use tracing::{debug, error, warn};
+use tracing::{debug, error, info, warn};
 
 use crate::{
     context::Context,
@@ -36,6 +36,7 @@ impl Scheduler {
         let handle = self.registry.register_async(msg_tx, resp_tx);
         let ctx = Context::new(handle, Arc::clone(&self.registry), resp_rx);
 
+        info!("scheduler: spawning service handle={}", handle);
         tokio::spawn(async move {
             Self::service_loop(handle, service, ctx, msg_rx).await;
         });
@@ -50,6 +51,9 @@ impl Scheduler {
         ctx: Context,
         mut msg_rx: mpsc::Receiver<Message>,
     ) {
+        // 获取 metrics 引用（Arc clone 一次，避免每次消息都走 registry 查找）
+        let metrics = ctx.registry().metrics().cloned();
+
         if let Err(e) = service.init(&ctx).await {
             error!("service {} init error: {}", handle, e);
             return;
@@ -62,8 +66,18 @@ impl Scheduler {
                 service.shutdown(&ctx).await;
                 break;
             }
-            if let Err(e) = service.handle(&ctx, msg).await {
-                warn!("service {} handle error: {}", handle, e);
+            match service.handle(&ctx, msg).await {
+                Ok(()) => {
+                    if let Some(m) = &metrics {
+                        m.record_processed(handle);
+                    }
+                }
+                Err(e) => {
+                    warn!("service {} handle error: {}", handle, e);
+                    if let Some(m) = &metrics {
+                        m.record_error(handle);
+                    }
+                }
             }
         }
 

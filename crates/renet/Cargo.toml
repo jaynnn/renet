@@ -6,6 +6,11 @@ authors.workspace = true
 license.workspace = true
 description = "A skynet-inspired lightweight game server framework in pure Rust"
 
+[features]
+default = []
+## 启用 Redis 节点发现（RedisDiscovery / RedisDiscoveryConfig）
+redis-discovery = ["renet-cluster/redis-discovery"]
+
 [dependencies]
 renet-core    = { workspace = true }
 renet-timer   = { workspace = true }

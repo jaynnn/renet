@@ -1,0 +1,146 @@
+2026-04-22T07:59:32.700741Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T07:59:32.700959Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T07:59:32.701068Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T07:59:32.701163Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T07:59:32.701233Z  INFO ThreadId(21) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T07:59:32.702398Z  INFO ThreadId(15) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T07:59:32.704879Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T07:59:32.705114Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T07:59:32.705311Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T07:59:32.705444Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s
+2026-04-22T07:59:32.705736Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T07:59:32.705901Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T07:59:32.705991Z  INFO ThreadId(02) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T07:59:32.706282Z  INFO ThreadId(19) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T07:59:32.709123Z  INFO ThreadId(19) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T07:59:32.709415Z  INFO ThreadId(19) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T07:59:32.711352Z  INFO ThreadId(21) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T07:59:32.711534Z  INFO ThreadId(21) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T07:59:44.057103Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T07:59:50.524993Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T07:59:50.525199Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T07:59:50.525289Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T07:59:50.525378Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T07:59:50.525436Z  INFO ThreadId(14) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T07:59:50.526669Z  INFO ThreadId(14) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T07:59:50.529177Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T07:59:50.529285Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T07:59:50.529464Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T07:59:50.529790Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s
+2026-04-22T07:59:50.529969Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T07:59:50.530132Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T07:59:50.530134Z  INFO ThreadId(02) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T07:59:50.530398Z  INFO ThreadId(20) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T07:59:50.532195Z  INFO ThreadId(20) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T07:59:50.532327Z  INFO ThreadId(20) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T07:59:50.534349Z  INFO ThreadId(19) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T07:59:50.534468Z  INFO ThreadId(19) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T08:32:20.030130Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T08:32:22.919190Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T08:32:22.919462Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T08:32:22.919633Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T08:32:22.919736Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T08:32:22.919832Z  INFO ThreadId(21) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T08:32:22.921058Z  INFO ThreadId(20) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T08:32:22.923180Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T08:32:22.923453Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T08:32:22.923839Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T08:32:22.924007Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s, metrics=true
+2026-04-22T08:32:22.924237Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T08:32:22.924355Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T08:32:22.924474Z  INFO ThreadId(17) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T08:32:22.924722Z  INFO ThreadId(02) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T08:32:22.927282Z  INFO ThreadId(17) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T08:32:22.927396Z  INFO ThreadId(17) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T08:32:22.929793Z  INFO ThreadId(21) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T08:32:22.929910Z  INFO ThreadId(21) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T09:08:50.369039Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T09:18:19.389792Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T09:18:19.390025Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T09:18:19.390144Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T09:18:19.390245Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T09:18:19.390330Z  INFO ThreadId(20) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T09:18:19.391505Z  INFO ThreadId(20) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T09:18:19.393722Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T09:18:19.393829Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T09:18:19.393988Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T09:18:19.394094Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s, metrics_push=true
+2026-04-22T09:18:19.394278Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T09:18:19.394381Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T09:18:19.394532Z  INFO ThreadId(02) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T09:18:19.394698Z  INFO ThreadId(08) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T09:18:19.396755Z  INFO ThreadId(02) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T09:18:19.397074Z  INFO ThreadId(02) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T09:18:19.399998Z  INFO ThreadId(19) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T09:18:19.400156Z  INFO ThreadId(19) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T09:19:35.925690Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T09:19:36.813093Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T09:19:36.813326Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T09:19:36.813449Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T09:19:36.813562Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T09:19:36.813652Z  INFO ThreadId(20) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T09:19:36.814879Z  INFO ThreadId(20) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T09:19:36.817825Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T09:19:36.817968Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T09:19:36.818229Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T09:19:36.818360Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s, metrics_push=true
+2026-04-22T09:19:36.818515Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T09:19:36.818760Z  INFO ThreadId(02) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T09:19:36.818937Z  INFO ThreadId(21) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T09:19:36.820803Z  INFO ThreadId(01) renet_server: 指标端口已注册到 Redis：renet:cluster:nodes:metrics_port:game_1 = 7100
+2026-04-22T09:19:36.820927Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T09:19:36.821239Z  INFO ThreadId(21) renet_server: 实时指标 HTTP 服务启动，监听 http://0.0.0.0:7100
+2026-04-22T09:19:36.821436Z  INFO ThreadId(19) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T09:19:36.821529Z  INFO ThreadId(19) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T09:19:36.823785Z  INFO ThreadId(18) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T09:19:36.823975Z  INFO ThreadId(18) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T09:38:07.484602Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T09:39:03.692136Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T09:39:03.692405Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T09:39:03.692537Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T09:39:03.692659Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T09:39:03.692761Z  INFO ThreadId(21) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T09:39:03.694281Z  INFO ThreadId(21) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T09:39:03.696722Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T09:39:03.696853Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T09:39:03.697175Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T09:39:03.697342Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s
+2026-04-22T09:39:03.697535Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T09:39:03.697649Z  INFO ThreadId(03) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T09:39:03.697843Z  INFO ThreadId(20) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T09:39:03.699601Z  INFO ThreadId(01) renet_server: 指标端口已注册到 Redis：renet:cluster:nodes:metrics_port:game_1 = 7100
+2026-04-22T09:39:03.699824Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T09:39:03.700310Z  INFO ThreadId(03) renet_server: 实时指标 HTTP 服务启动，监听 http://0.0.0.0:7100
+2026-04-22T09:39:03.700393Z  INFO ThreadId(20) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T09:39:03.700517Z  INFO ThreadId(20) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T09:39:03.702791Z  INFO ThreadId(03) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T09:39:03.703017Z  INFO ThreadId(03) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T09:40:12.859185Z  INFO ThreadId(01) renet_server: 节点正在关闭
+2026-04-22T09:40:13.712542Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T09:40:13.712728Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T09:40:13.712845Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T09:40:13.712948Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game_1` 的地址（key=renet:cluster:nodes）
+2026-04-22T09:40:13.713030Z  INFO ThreadId(20) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T09:40:13.714239Z  INFO ThreadId(21) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888
+2026-04-22T09:40:13.716521Z  INFO ThreadId(01) renet_server: 从 Redis 获取到节点 `game_1` 地址：127.0.0.1:15000
+2026-04-22T09:40:13.716657Z  INFO ThreadId(01) renet_server: 集群发现模式：Redis（url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes）
+2026-04-22T09:40:13.716859Z  INFO ThreadId(01) renet_cluster::redis_discovery: redis-discovery: initialized, url=redis://127.0.0.1:6379/0 key=renet:cluster:nodes ttl=60s
+2026-04-22T09:40:13.717069Z  INFO ThreadId(01) renet_server: 启动 ClusterService，node_name=game_1, 监听 127.0.0.1:15000, discovery_interval=30s
+2026-04-22T09:40:13.717303Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=2
+2026-04-22T09:40:13.717489Z  INFO ThreadId(19) renet_cluster::cluster: cluster: registering self node 1352241211 to discovery backend
+2026-04-22T09:40:13.717688Z  INFO ThreadId(07) renet_cluster::cluster: cluster node 1352241211 listening on 127.0.0.1:15000
+2026-04-22T09:40:13.719953Z  INFO ThreadId(07) renet_cluster::cluster: cluster: self-registration succeeded (attempt 1)
+2026-04-22T09:40:13.720236Z  INFO ThreadId(07) renet_cluster::cluster: cluster: running initial node discovery
+2026-04-22T09:40:13.722181Z  INFO ThreadId(20) renet_cluster::cluster: cluster: initial discovery found 1 peer(s)
+2026-04-22T09:40:13.722509Z  INFO ThreadId(20) renet_cluster::cluster: ClusterService initialized: node_id=1352241211 listen=127.0.0.1:15000
+2026-04-22T09:40:13.732797Z  INFO ThreadId(01) renet_server: 指标端口已注册到 Redis：renet:cluster:nodes:metrics_port:game_1 = 7100
+2026-04-22T09:40:13.732972Z  INFO ThreadId(01) renet_server: 节点启动完毕，按 Ctrl+C 退出
+2026-04-22T09:40:13.733405Z  INFO ThreadId(07) renet_server: 实时指标 HTTP 服务启动，监听 http://0.0.0.0:7100
+2026-04-22T09:40:35.368822Z  INFO ThreadId(19) renet_server: 指标采集已关闭，计数器已清零
+2026-04-22T09:40:39.577398Z  INFO ThreadId(07) renet_server: 指标采集已开启
+2026-04-22T09:40:40.996672Z  INFO ThreadId(07) renet_server: 指标采集已关闭，计数器已清零
+2026-04-22T09:40:43.875695Z  INFO ThreadId(20) renet_server: 指标采集已关闭，计数器已清零
+2026-04-22T09:40:45.254048Z  INFO ThreadId(07) renet_server: 指标采集已开启
+2026-04-22T09:40:46.601958Z  INFO ThreadId(07) renet_server: 指标采集已关闭，计数器已清零
+2026-04-22T09:40:47.488366Z  INFO ThreadId(19) renet_server: 指标采集已开启
+2026-04-22T09:41:13.115817Z  INFO ThreadId(01) renet_server: 节点正在关闭

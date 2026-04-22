@@ -1,0 +1,6 @@
+2026-04-22T07:58:02.254266Z  INFO ThreadId(01) renet_server: 加载配置文件: config/node1.toml
+2026-04-22T07:58:02.254501Z  INFO ThreadId(01) renet_server: 启动 GateService，监听 0.0.0.0:8888
+2026-04-22T07:58:02.254621Z  INFO ThreadId(01) renet_core::scheduler: scheduler: spawning service handle=1
+2026-04-22T07:58:02.254732Z  INFO ThreadId(01) renet_server: listen_addr 未配置，从 Redis 读取节点 `game-server-1` 的地址（key=renet:cluster:nodes）
+2026-04-22T07:58:02.254846Z  INFO ThreadId(21) renet_socket::gate: GateService starting on 0.0.0.0:8888
+2026-04-22T07:58:02.255985Z  INFO ThreadId(07) renet_socket::socket_mgr: socket manager listening on 0.0.0.0:8888

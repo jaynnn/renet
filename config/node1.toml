@@ -1,0 +1,38 @@
+# renet 节点 1 配置文件
+# 用法：renet-server config/node1.toml
+
+# ── 日志配置 ──────────────────────────────────────────────────────────────────
+[log]
+level    = "info"     # trace | debug | info | warn | error
+dir      = "logs"     # 日志目录（自动创建）
+filename = "game_1"    # game_1.2024-01-01
+rotation = "daily"   # daily | hourly | never
+format   = "text"     # text | json
+console  = true       # 是否同时输出到控制台
+
+# ── Gate 网关（面向客户端的 TCP 监听）────────────────────────────────────────
+[gate]
+listen_addr = "0.0.0.0:8888"
+
+# ── Cluster 集群（节点间通信）────────────────────────────────────────────────
+[cluster]
+node_name                  = "game_1"
+# listen_addr                = "0.0.0.0:9001"   # 可省略：省略时从 Redis HGET {key} {node_name} 读取
+discovery_interval_secs    = 30   # 节点发现刷新间隔（秒）
+max_reconnect_interval_secs = 30  # 最大重连等待（秒）
+metrics_http_port = 7100
+
+# ── 方案 A：静态节点列表（注释掉 [cluster.redis] 时生效）──────────────────────
+# [[cluster.peers]]
+# node_name = "game-server-2"
+# addr      = "127.0.0.1:9002"
+
+# ── 方案 B：Redis 节点发现（取消注释后优先于 peers）─────────────────────────────
+[cluster.redis]
+url               = "redis://127.0.0.1:6379/0"
+key               = "renet:cluster:nodes"   # Hash key 名
+register_ttl_secs = 60                      # 0 = 永久注册；>0 = 心跳 TTL
+#
+# 配置 redis 后可省略 listen_addr：
+# 节点启动时自动执行 HGET {key} {node_name} 获取地址（需运维预先写入）
+# 写入示例：redis-cli HSET renet:cluster:nodes game-server-1 "192.168.1.10:9001"

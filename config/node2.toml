@@ -1,0 +1,28 @@
+# renet 节点 2 配置文件
+# 用法：renet-server config/node2.toml
+
+[log]
+level    = "info"
+dir      = "logs"
+filename = "node2"
+rotation = "daily"
+format   = "text"
+console  = true
+
+[gate]
+listen_addr = "0.0.0.0:8889"
+
+[cluster]
+node_name                  = "game-server-2"
+listen_addr                = "0.0.0.0:9002"   # 可省略：省略时从 Redis HGET {key} {node_name} 读取
+discovery_interval_secs    = 30
+max_reconnect_interval_secs = 30
+
+[[cluster.peers]]
+node_name = "game-server-1"
+addr      = "127.0.0.1:9001"
+
+# [cluster.redis]
+# url               = "redis://127.0.0.1:6379/0"
+# key               = "renet:cluster:nodes"
+# register_ttl_secs = 60

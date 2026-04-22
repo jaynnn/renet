@@ -6,6 +6,11 @@ authors.workspace = true
 license.workspace = true
 description = "Multi-node cluster communication for renet"
 
+[features]
+default = []
+## 启用 Redis 节点发现（RedisDiscovery）
+redis-discovery = ["dep:redis"]
+
 [dependencies]
 tokio         = { workspace = true }
 tokio-util    = { workspace = true }
@@ -20,3 +25,6 @@ thiserror     = { workspace = true }
 anyhow        = { workspace = true }
 async-trait   = { workspace = true }
 renet-core    = { workspace = true }
+serde_json    = "1"
+# Redis 节点发现（可选）
+redis         = { version = "0.27", features = ["tokio-comp"], optional = true }

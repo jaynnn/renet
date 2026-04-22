@@ -1,12 +1,38 @@
 [workspace]
 members = [
+    ".",
     "crates/renet-core",
     "crates/renet-timer",
     "crates/renet-socket",
     "crates/renet-cluster",
     "crates/renet",
+    "crates/renet-ecs",
+    "crates/renet-admin",
 ]
 resolver = "2"
+
+[package]
+name = "renet-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "renet server node launcher"
+
+[dependencies]
+renet            = { path = "crates/renet", features = ["redis-discovery"] }
+axum             = { version = "0.7" }
+redis            = { workspace = true }
+tokio            = { workspace = true }
+serde            = { workspace = true }
+serde_json       = { version = "1" }
+toml             = { workspace = true }
+anyhow           = { workspace = true }
+tracing          = { workspace = true }
+tracing-subscriber = { workspace = true }
+tracing-appender = { workspace = true }
+async-trait      = { workspace = true }
+
 
 [workspace.package]
 version = "0.1.0"
@@ -36,14 +62,19 @@ futures = "0.3"
 
 # Logging
 tracing = "0.1"
-tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+tracing-appender = "0.2"
 
 # Error handling
 thiserror = "2"
 anyhow = "1"
+
+# Config
+toml = "0.8"
 
 # Internal crates
 renet-core  = { path = "crates/renet-core" }
 renet-timer = { path = "crates/renet-timer" }
 renet-socket = { path = "crates/renet-socket" }
 renet-cluster = { path = "crates/renet-cluster" }
+redis         = { version = "0.27", features = ["tokio-comp"] }

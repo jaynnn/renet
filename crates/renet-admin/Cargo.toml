@@ -1,0 +1,46 @@
+[package]
+name        = "renet-admin"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "Web management console for renet cluster nodes"
+
+[[bin]]
+name = "renet-admin"
+path = "src/main.rs"
+
+[dependencies]
+# Async runtime
+tokio        = { workspace = true }
+# HTTP
+axum         = { version = "0.7", features = ["form", "macros"] }
+tower        = { version = "0.4" }
+tower-http   = { version = "0.5", features = ["fs", "trace"] }
+# Sessions
+tower-sessions = { version = "0.12" }
+# Template engine - 不用 askama_axum 避免 axum-core 版本冲突，手动实现 IntoResponse
+askama       = { version = "0.12" }
+# Password hashing
+argon2       = { version = "0.5" }
+rand         = { version = "0.8" }
+# Embedded DB (users / sessions)
+sled         = { version = "0.34" }
+# Redis
+redis        = { workspace = true }
+# HTTP client（代理实时拉取节点指标）
+reqwest      = { version = "0.12", features = ["json"] }
+# Serialization
+serde        = { workspace = true }
+serde_json   = { version = "1" }
+# Config
+toml         = { workspace = true }
+# Error handling
+anyhow       = { workspace = true }
+thiserror    = { workspace = true }
+# Logging
+tracing           = { workspace = true }
+tracing-subscriber = { workspace = true }
+# Utilities
+uuid         = { version = "1", features = ["v4"] }
+chrono       = { version = "0.4", features = ["serde"] }

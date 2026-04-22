@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}注册审批 · renet 管理台{% endblock %}
+
+{% block nav %}
+<nav class="bg-white border-b border-gray-200 shadow-sm">
+  <div class="max-w-7xl mx-auto px-4 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-6">
+      <span class="font-bold text-gray-800 text-lg">renet 管理台</span>
+      <a href="/cluster" class="text-sm font-medium text-gray-600 hover:text-brand-600">集群监控</a>
+      <a href="/users" class="text-sm font-medium text-gray-600 hover:text-brand-600">用户管理</a>
+      <a href="/applications" class="text-sm font-medium text-brand-600 border-b-2 border-brand-600 pb-0.5">注册审批</a>
+    </div>
+    <div class="flex items-center gap-4 text-sm text-gray-600">
+      <span>{{ username }} <span class="bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded text-xs ml-1">管理员</span></span>
+      <form method="post" action="/logout">
+        <button class="text-gray-500 hover:text-red-500 transition">退出</button>
+      </form>
+    </div>
+  </div>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="flex items-center justify-between mb-6">
+  <h2 class="text-xl font-bold text-gray-800">注册申请审批</h2>
+</div>
+
+{% if let Some(err) = error %}
+<div class="mb-4 px-4 py-3 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">{{ err }}</div>
+{% endif %}
+
+{% if applications.is_empty() %}
+<div class="text-center py-20 text-gray-400">
+  <p class="text-4xl mb-3">📋</p>
+  <p class="text-sm">暂无注册申请</p>
+</div>
+{% else %}
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+  <table class="w-full text-sm">
+    <thead class="bg-gray-50 border-b border-gray-200">
+      <tr>
+        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">用户名</th>
+        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">申请理由</th>
+        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">状态</th>
+        <th class="text-left px-5 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">申请时间</th>
+        <th class="px-5 py-3"></th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-100">
+      {% for app in applications %}
+      <tr class="hover:bg-gray-50">
+        <td class="px-5 py-3 font-medium text-gray-900">{{ app.username }}</td>
+        <td class="px-5 py-3 text-gray-600 max-w-xs truncate">{{ app.reason }}</td>
+        <td class="px-5 py-3">
+          {% if app.status == crate::db::ApplyStatus::Pending %}
+          <span class="bg-yellow-100 text-yellow-700 px-2 py-0.5 rounded-full text-xs font-medium">待审批</span>
+          {% else if app.status == crate::db::ApplyStatus::Approved %}
+          <span class="bg-green-100 text-green-700 px-2 py-0.5 rounded-full text-xs font-medium">已通过</span>
+          {% else %}
+          <span class="bg-red-100 text-red-700 px-2 py-0.5 rounded-full text-xs font-medium">已拒绝</span>
+          {% endif %}
+        </td>
+        <td class="px-5 py-3 text-gray-500">{{ app.created_at.format("%Y-%m-%d %H:%M") }}</td>
+        <td class="px-5 py-3">
+          {% if app.status == crate::db::ApplyStatus::Pending %}
+          <div class="flex items-center gap-2 justify-end">
+            <form method="post" action="/applications/{{ app.id }}/review">
+              <input type="hidden" name="action" value="approve">
+              <button class="text-xs bg-green-50 hover:bg-green-100 text-green-700 px-3 py-1 rounded transition">通过</button>
+            </form>
+            <form method="post" action="/applications/{{ app.id }}/review">
+              <input type="hidden" name="action" value="reject">
+              <button class="text-xs bg-red-50 hover:bg-red-100 text-red-700 px-3 py-1 rounded transition">拒绝</button>
+            </form>
+          </div>
+          {% else %}
+          <span class="text-xs text-gray-400">
+            {% if let Some(reviewer) = app.reviewer %}由 {{ reviewer }} 处理{% endif %}
+          </span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
